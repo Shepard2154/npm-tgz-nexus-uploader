@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexus Uploader</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">N</span> Nexus Uploader</div><span class="badge">Локальный инструмент</span></header>
+  <main>
+    <div class="intro"><span class="eyebrow">NPM · NEXUS REPOSITORY 3</span><h1>Пакеты — в ваш Nexus.</h1><p>Настройте подключение, добавьте архивы и загрузите их одной очередью.</p></div>
+    <form id="upload-form">
+      <div class="workspace">
+        <section class="card connection" aria-labelledby="connection-title">
+          <div class="card-heading"><h2 id="connection-title">Подключение</h2><span class="small-tag">Basic auth</span></div>
+          <fieldset id="connection-fields">
+            <label for="nexus-url">Базовый URL Nexus</label>
+            <input id="nexus-url" type="url" placeholder="http://host.docker.internal:8081" required spellcheck="false" autocomplete="url">
+            <p class="hint">Без <code>/repository/…</code>. Если Nexus на хосте Docker, используйте <code>host.docker.internal</code>.</p>
+            <label for="repository">Репозиторий</label>
+            <input id="repository" placeholder="npm-hosted" pattern="[a-zA-Z0-9_.\-]+" required spellcheck="false">
+            <p class="hint">Имя существующего репозитория типа npm (hosted).</p>
+            <label for="username">Логин</label>
+            <input id="username" autocomplete="username" required placeholder="Имя пользователя" pattern="[^:]+">
+            <label for="password">Пароль</label>
+            <div class="password-field"><input id="password" type="password" autocomplete="current-password" required placeholder="Пароль Nexus"><button type="button" id="show-password" aria-pressed="false">Показать</button></div>
+          </fieldset>
+          <div class="privacy"><span aria-hidden="true">◇</span><p>Credentials не сохраняются приложением. После обновления страницы их нужно ввести снова.</p></div>
+        </section>
+        <section class="card files" aria-labelledby="files-title">
+          <div class="card-heading"><h2 id="files-title">Архивы пакетов</h2><span class="small-tag">.tgz</span></div>
+          <input id="file-input" type="file" accept=".tgz" multiple hidden>
+          <button type="button" id="drop-zone" class="drop-zone">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 26V9m-6 6 6-6 6 6M9 25v6h22v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong>Перетащите .tgz файлы сюда</strong><span>или <em>выберите на компьютере</em></span><small>Несколько файлов · до 100 МиБ каждый</small>
+          </button>
+          <div id="notice" role="status" aria-live="polite"></div>
+          <div class="queue-heading"><span id="queue-count">Очередь пуста</span><button type="button" class="text-button" id="clear" disabled>Очистить</button></div>
+          <ul id="file-list" aria-label="Очередь загрузки"></ul>
+          <div id="empty-state">Добавьте npm-архивы для загрузки.<br><span>Каждый файл будет отправлен отдельно.</span></div>
+          <div class="upload-footer"><p id="summary" role="status" aria-live="polite">Готово к добавлению файлов</p><button id="upload" class="primary" type="submit" disabled>Загрузить в Nexus</button></div>
+        </section>
+      </div>
+    </form>
+    <footer>Nexus Uploader <span>Архивы передаются через локальный сервис в указанный Nexus.</span></footer>
+  </main>
+</body>
+</html>
