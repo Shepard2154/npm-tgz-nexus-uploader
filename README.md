@@ -59,3 +59,24 @@ npm test
 ## Публикация через CLI
 
 Для пакетной публикации готовых архивов доступен `publish-nexus.mjs`. Настройка и команды описаны в [docs/nexus.md](docs/nexus.md).
+
+## Подготовка архивов зависимостей
+
+`download.mjs` скачивает оригинальные `.tgz` всех зависимостей из `package-lock.json` (включая транзитивные, dev, peer и optional) и проверяет контрольные суммы. Полученные архивы можно загрузить в Nexus через UI или `publish-nexus.mjs`.
+
+Скопируйте `download.mjs` в корень проекта, зависимости которого нужно скачать, рядом с его `package.json` и `package-lock.json`. В том проекте выполните:
+
+```sh
+npm pkg set 'scripts.download=node download.mjs'
+npm run download
+```
+
+Архивы появятся в `npm-tarballs/`, локальный кэш npm — в `.npm-cache/`. Перед запуском оба каталога очищаются. Скрипт не изменяет `node_modules` и отключает выполнение скриптов пакетов через `--ignore-scripts`. При ошибке каталог архивов удаляется.
+
+Для переноса установки без сети сохраните актуальные `package.json`, `package-lock.json` и `.npm-cache/`, затем на целевой машине выполните:
+
+```sh
+npm ci --offline --cache ./.npm-cache --include=dev --include=optional --include=peer --no-audit --no-fund
+```
+
+Сам uploader не имеет внешних npm-зависимостей; скрипт предназначен для проектов с зависимостями в lock-файле.
